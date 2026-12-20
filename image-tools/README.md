@@ -25,3 +25,6 @@ SnapShrink (ours) on a 12-SKU set: 2,887,280 → 943,620 bytes (**-67.3%**), mea
 
 ## Badge
 `Benchmarked: 5/10` — second batch (rows 6-10) pending; count rises only with real runs.
+
+## Fixed 10-tool roster (2026-12-21 plan)
+First five: ResizePixel, RedKetchup, CompressOrDie, SimpleImageResizer, Optimizilla — all N/A, not yet run with the 12-image set. Remaining five: SVGOMG, Squoosh, TinyPNG, iLoveIMG (measured above: 12/12), CloudConvert. Fixed-roster progress: **1/10**; the 5 measured tools above are the prior batch.
