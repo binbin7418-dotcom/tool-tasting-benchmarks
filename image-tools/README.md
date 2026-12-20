@@ -1,27 +1,27 @@
-# Benchmark #1 — Image tools for e-commerce product photos
+# Benchmark #1 — Bulk image resizers for e-commerce product photos
 
-Status: **1/10 tools measured** (2026-12-21). Rows marked N/A have not been run yet — no invented numbers.
+Status: **5/10 tools measured** (first batch 2026-12-11, published 2026-12-21). N/A = not run yet, never estimated.
 
 ## Method
-Same input set for every tool: 12 product (SKU) photos, resized/compressed for marketplace listing. Record total bytes before/after, percent saved, wall-clock time, free-tier limits hit, and whether output dimensions match the target. Re-run quarterly; keep raw outputs out of git, publish aggregates here.
+Same 12 SKU product photos for every tool (mixed portrait/landscape/square; SKU-008 1000x1000 and SKU-010 800x800 already below target). Target: longest side 1200 px, smaller images must not be enlarged. Every output file's dimensions and filename checked manually from the downloaded ZIP — not the tool's success screen. Full write-up: https://dev.to/visionwei/i-ran-the-same-12-sku-photos-through-4-bulk-resizers-one-made-the-small-images-bigger-54ba
 
-## Results
+## Results (first batch, 2026-12-11)
 
-| # | Tool | Input bytes (12 SKU) | Output bytes | Saved | Time | Notes |
-|---|------|---------------------|--------------|-------|------|-------|
-| 1 | SnapShrink (ours) | 2,887,280 | 943,620 | 67.3% | N/A | Measured 2026-12; disclosure: our own tool |
-| 2 | TinyPNG | N/A | N/A | N/A | N/A | Pending run |
-| 3 | Squoosh | N/A | N/A | N/A | N/A | Pending run |
-| 4 | iLoveIMG | N/A | N/A | N/A | N/A | Pending run |
-| 5 | Convertio | N/A | N/A | N/A | N/A | Pending run |
-| 6 | Cloudinary (demo) | N/A | N/A | N/A | N/A | Pending run (second batch) |
-| 7 | imgix (demo) | N/A | N/A | N/A | N/A | Pending run (second batch) |
-| 8 | Kraken.io | N/A | N/A | N/A | N/A | Pending run (second batch) |
-| 9 | ShortPixel | N/A | N/A | N/A | N/A | Pending run (second batch) |
-| 10 | Compressor.io | N/A | N/A | N/A | N/A | Pending run (second batch) |
+| # | Tool | Sizes correct | Small enlarged? | Filenames | Free batch limit |
+|---|------|---------------|-----------------|-----------|------------------|
+| 1 | ImageBulk | 12/12 | No (default on) | Original kept | 200 files |
+| 2 | iLoveIMG | 12/12 | No (must tick option) | Original kept | 30/task |
+| 3 | ResizeImage.dev | 10/12 | Yes — no such option | .jpg→.jpeg | 50 images, 50MB/file |
+| 4 | Batch Images (ours, disclosed) | 12/12 after fix | No | Original kept (fixed 2026-12-11) | Local, no upload |
+| 5 | weserv images (wsrv.nl) | 12/12 | No | URL transform | N/A |
+| 6 | TinyPNG | N/A | N/A | N/A | Not run: no resize control (20 images, 5MB) |
+| 7 | Squoosh | N/A | N/A | N/A | Not run: single-image only |
+| 8 | Compressor.io | N/A | N/A | N/A | Not run: compression only (10MB/file) |
+| 9 | Bulk Resize Photos | N/A | N/A | N/A | Not run yet |
+| 10 | Photoroom | N/A | N/A | N/A | Not run: batch behind login |
+
+## Compression datapoint
+SnapShrink (ours) on a 12-SKU set: 2,887,280 → 943,620 bytes (**-67.3%**), measured 2026-12.
 
 ## Badge
-`Benchmarked: 1/10` — update this count only when a row has real measured bytes.
-
-## Corrections
-Open an issue with your own run (same 12-image method) and we will merge verified numbers with attribution.
+`Benchmarked: 5/10` — second batch (rows 6-10) pending; count rises only with real runs.
