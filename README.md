@@ -9,3 +9,11 @@ Open, reproducible benchmarks of SaaS/AI tools. Real numbers only; **N/A means n
 | 3 | [Email verifiers](email-verifiers/generate.py) | 200 synthetic addresses, 5 categories x 40 | Dataset generator published; runs pending (N/A) |
 
 Directory: https://dir.newkwlab.com/ · Corrections welcome via issues with reproducible runs.
+
+
+## AI tools pricing benchmark (114 tools, December 2026)
+
+Verified 2026-12-21: 76.3% offer a free tier; median entry price USD 15/month. Full method and caveats: https://dir.newkwlab.com/benchmarks/
+
+- Dataset (CSV + JSON, CC BY 4.0): https://doi.org/10.5281/zenodo.25468210
+- Report (PDF): https://doi.org/10.5281/zenodo.25468250
