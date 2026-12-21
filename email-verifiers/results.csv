@@ -1,0 +1,9 @@
+tool,status,correct,total,accuracy,notes
+EmailCheck,tested,160,200,0.80,"100 clearly valid + 100 clearly invalid; all 40 disposable/role-based counted wrong by design; own product; $9 per 5000 checks"
+Disify,tested,160,200,0.80,"free; same 40 disposable/role-based gap"
+Bouncer,pricing-only-not-tested,N/A,N/A,N/A,"not run on this set; no score claimed"
+ZeroBounce,not-tested,N/A,N/A,N/A,"paid; not run"
+NeverBounce,not-tested,N/A,N/A,N/A,"paid; not run"
+Hunter,not-tested,N/A,N/A,N/A,"paid; not run"
+Abstract,not-tested,N/A,N/A,N/A,"paid; not run"
+MailboxValidator,not-tested,N/A,N/A,N/A,"paid; not run"
