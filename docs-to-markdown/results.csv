@@ -1,0 +1,5 @@
+tool,status,score,total,completed_docs,total_docs,notes
+Page2MD,tested,157,200,20,20,"own product"
+Defuddle,tested,150,200,20,20,""
+Jina Reader,tested-partial,20,200,3,20,"free endpoint rate-limited after 3 docs; scored only on completed docs in live table"
+Firecrawl,not-tested,N/A,N/A,N/A,20,"needs paid key; not run; no score claimed"
