@@ -1,4 +1,5 @@
 """Benchmark #2: docs-to-markdown, 20 public documentation URLs.
+NOT A SCORING RUNNER: this script only fetches raw HTML sizes. It does not call Page2MD and does not score, so a stranger cannot reproduce the published 157/200 from it. Published scores come from the 2026-12-21 run frozen in results.2026-12-21.baseline.csv.
 
 Usage:
   python3 run.py                 # fetch raw HTML sizes only (baseline)
@@ -8,7 +9,7 @@ Scoring per URL (manual/LLM judge, 0-2 each): headings preserved,
 code blocks intact, tables intact, no nav/ads boilerplate, links kept.
 Total /10 per URL, /200 overall. Record N/A when a tool was not run.
 """
-import csv, os, sys, time, urllib.request
+import csv, datetime, os, sys, time, urllib.request
 
 URLS = [
     "https://docs.python.org/3/library/urllib.request.html",
@@ -51,10 +52,12 @@ def main():
             rows.append({"url": url, "raw_html_bytes": "N/A", "fetch_s": "N/A",
                          "page2md_chars": "N/A", "score_10": "N/A"})
             print("ERR", url, e, file=sys.stderr)
-    with open("results.csv", "w", newline="") as f:
+    out = f"results.{datetime.date.today().isoformat()}.raw.csv"
+    if os.path.exists(out): sys.exit(f"refusing to overwrite {out}")
+    with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)
-    print(f"wrote results.csv with {len(rows)} rows")
+    print(f"wrote {out} with {len(rows)} rows")
 
 if __name__ == "__main__":
     main()
