@@ -1,6 +1,6 @@
 # Email verifiers benchmark
 
-Same input, published scores. Dataset: 200 synthetic addresses (100 clearly valid + 100 clearly invalid; 40 disposable/role-based counted wrong by design). Reproduce with `generate.py`; machine-readable results in `results.csv` / `results.json`.
+Same input, published scores. Dataset: 200 synthetic addresses (100 clearly valid + 100 clearly invalid; 40 disposable/role-based counted wrong by design). Reproduce with `generate.py`; machine-readable results in `results.2026-12-21.baseline.csv` / `results.2026-12-21.baseline.json`.
 
 | Tool | Status | Correct | Accuracy |
 |---|---|---|---|
